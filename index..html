@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#101827">
+<title>iPrice ایران | قیمت روز آیفون و بازار</title>
+<style>
+:root{--bg:#0b1220;--panel:#121d30;--panel2:#17243a;--line:#263650;--text:#eef4ff;--muted:#9aabc4;--green:#32d49a;--red:#ff7185;--blue:#77a9ff}
+*{box-sizing:border-box}body{margin:0;background:linear-gradient(160deg,#101d31,#090f1a 65%);color:var(--text);font-family:Tahoma,Arial,sans-serif}
+header{padding:26px 5vw 18px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.brand{font-size:25px;font-weight:800}.brand span{color:var(--green)}.sub{color:var(--muted);font-size:12px;margin-top:7px}
+.wrap{max-width:1150px;margin:auto;padding:22px 5vw 55px}.top{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:18px}
+.pill{border:1px solid var(--line);border-radius:30px;padding:8px 12px;color:var(--muted);font-size:12px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.card{background:linear-gradient(145deg,var(--panel),#101a2b);border:1px solid var(--line);border-radius:18px;padding:18px;min-width:0}
+.label{font-size:13px;color:var(--muted)}.value{font-size:clamp(22px,4vw,31px);font-weight:800;margin:12px 0 7px;direction:ltr;text-align:right}.unit,.stamp{font-size:11px;color:var(--muted)}
+.change{font-size:12px}.up{color:var(--green)}.down{color:var(--red)}
+h2{font-size:18px;margin:27px 0 13px}.toolbar{display:flex;gap:9px;flex-wrap:wrap;margin-bottom:12px}
+input,select,button{font:inherit;border-radius:10px;border:1px solid var(--line);padding:11px 12px;background:#0d1727;color:var(--text)}
+input{min-width:0}button{cursor:pointer;background:#203654}button.primary{background:#176d58;border-color:#23866c}button:hover{filter:brightness(1.13)}
+.tablewrap{overflow:auto;border:1px solid var(--line);border-radius:15px}.table{width:100%;border-collapse:collapse;min-width:720px;background:var(--panel)}th,td{padding:13px;text-align:right;border-bottom:1px solid var(--line);font-size:13px}th{color:var(--muted);font-weight:500;background:#17243a}td input{width:130px;padding:8px}
+.chartbox{height:245px;position:relative}.chartbox canvas{width:100%;height:100%}.note{font-size:12px;line-height:2;color:var(--muted);margin-top:12px}.notice{border:1px solid #66532c;background:#302817;color:#f4d99b;border-radius:13px;padding:13px;font-size:12px;line-height:2;margin-top:15px}
+footer{border-top:1px solid var(--line);padding:18px 5vw;color:var(--muted);font-size:11px;line-height:2}
+a{color:var(--blue)}.empty{color:var(--muted);padding:20px;text-align:center}
+@media(max-width:720px){.grid{grid-template-columns:1fr}.wrap{padding-top:16px}.value{font-size:27px}}
+</style>
+</head>
+<body>
+<header><div><div class="brand">i<span>Price</span> ایران</div><div class="sub">قیمت بازار، آیفون و نوسانات روزانه</div></div><div class="pill" id="status">در حال اتصال به منبع قیمت…</div></header>
+<main class="wrap">
+<div class="top"><div><strong>داشبورد بازار ایران</strong><div class="sub">ارقام بازار آزاد · واحد نمایش: تومان</div></div><button class="primary" id="refresh">↻ بروزرسانی اکنون</button></div>
+<section class="grid">
+<div class="card"><div class="label">دلار آمریکا · بازار آزاد</div><div class="value" id="usd">—</div><div class="unit">تومان</div><div class="stamp" id="usdtime">در انتظار داده معتبر</div></div>
+<div class="card"><div class="label">طلای ۱۸ عیار · هر گرم</div><div class="value" id="gold">—</div><div class="unit">تومان</div><div class="stamp" id="goldtime">در انتظار داده معتبر</div></div>
+<div class="card"><div class="label">آخرین دریافت</div><div class="value" id="updated" style="font-size:20px">—</div><div class="unit">تلاش برای دریافت هر ۳۰ دقیقه</div><div class="stamp" id="sourceState">منبع: Iran Market Data</div></div>
+</section>
+<h2>نمودار نوسان بازار</h2>
+<div class="card"><div class="toolbar"><select id="chartChoice"><option value="usd">دلار</option><option value="gold">طلای ۱۸ عیار</option></select><span class="pill">ثبت نقاط از زمان بازدید در همین مرورگر</span></div><div class="chartbox"><canvas id="chart"></canvas></div><div class="note">این نمودار از زمان باز کردن سایت، هر ۳۰ دقیقه یک نقطه ثبت می‌کند. تاریخچه ساعتی گذشته در منبع رایگان موجود نیست؛ بنابراین داده تاریخی ساختگی نمایش داده نمی‌شود.</div></div>
+<h2>فهرست قیمت آیفون</h2>
+<div class="card">
+<div class="toolbar"><input id="search" placeholder="جست‌وجوی مدل، مثلاً iPhone 15 Pro"><button id="add">+ افزودن مدل</button></div>
+<div class="tablewrap"><table class="table"><thead><tr><th>مدل و ظرفیت</th><th>قیمت بدون رجیستری</th><th>هزینه رجیستری</th><th>قیمت با رجیستری</th><th>ثبت</th></tr></thead><tbody id="phones"></tbody></table></div>
+<div class="note">قیمت آیفون و مبلغ رجیستری در این نسخه فقط وقتی نمایش داده می‌شود که خودت قیمت معتبر وارد کنی. هنوز منبع عمومیِ بدون کلید و قابل اتکایی برای قیمت تمام مدل‌ها و هزینه رجیستری پیدا نشده؛ سایت هیچ عددی را حدس نمی‌زند. اطلاعات واردشده فقط در همین مرورگر ذخیره می‌شود.</div>
+</div>
+<div class="notice"><b>دقت داده‌ها:</b> قیمت دلار و طلای ۱۸ عیار از فایل عمومی Iran Market Data دریافت می‌شود که طبق مستندات، حدود هر ۳۰ دقیقه به‌روزرسانی می‌شود. این نرخ‌ها قیمت بازار آزادند، تضمین معامله نیستند و ممکن است در زمان اختلال منبع قدیمی شوند. وضعیت «کهنه» یا خطای اتصال باید جدی گرفته شود.</div>
+</main>
+<footer>منبع قیمت ارز و طلا: <a href="https://iran-market.github.io/" target="_blank" rel="noopener">Iran Market Data</a> · این ابزار وابسته به منبع داده بیرونی است و قیمت قطعی فروشگاه محسوب نمی‌شود.</footer>
+<script>
+const API='https://raw.githubusercontent.com/iran-market/iran-market.github.io/main/data/popular.json';
+const fmt=n=>Number(n).toLocaleString('fa-IR');
+const $=id=>document.getElementById(id);
+let market={usd:null,gold:null}, histories={usd:[],gold:[]};
+function readHistory(){try{histories=JSON.parse(localStorage.getItem('iprice_history')||'{"usd":[],"gold":[]}')}catch(e){}}
+function saveHistory(){localStorage.setItem('iprice_history',JSON.stringify(histories))}
+function savePoint(k,v,t){if(!Number.isFinite(Number(v)))return;let a=histories[k]||[];if(!a.length||Date.now()-a[a.length-1].t>=25*60*1000){a.push({t:Date.now(),v:Number(v),label:t||new Date().toLocaleString('fa-IR')});histories[k]=a.slice(-240);saveHistory()}}
+function draw(){const c=$('chart'),ctx=c.getContext('2d'),r=c.getBoundingClientRect(),dpr=devicePixelRatio||1;c.width=r.width*dpr;c.height=r.height*dpr;ctx.scale(dpr,dpr);let w=r.width,h=r.height;ctx.clearRect(0,0,w,h);let key=$('chartChoice').value,a=histories[key]||[];ctx.strokeStyle='#263650';ctx.lineWidth=1;for(let i=1;i<5;i++){let y=h*i/5;ctx.beginPath();ctx.moveTo(8,y);ctx.lineTo(w-8,y);ctx.stroke()}if(a.length<2){ctx.fillStyle='#9aabc4';ctx.font='13px Tahoma';ctx.textAlign='center';ctx.fillText('برای شکل‌گیری نمودار، داده‌ها باید در چند نوبت جمع‌آوری شوند.',w/2,h/2);return}let vals=a.map(x=>x.v),min=Math.min(...vals),max=Math.max(...vals);if(min===max){min*=.999;max*=1.001}ctx.strokeStyle='#32d49a';ctx.lineWidth=2.5;ctx.beginPath();a.forEach((p,i)=>{let x=10+i*(w-20)/(a.length-1),y=h-20-(p.v-min)/(max-min)*(h-40);i?ctx.lineTo(x,y):ctx.moveTo(x,y)});ctx.stroke();ctx.fillStyle='#9aabc4';ctx.font='10px Tahoma';ctx.textAlign='right';ctx.fillText(fmt(max),w-10,14);ctx.fillText(fmt(min),w-10,h-5)}
+async function fetchMarket(){ $('status').textContent='در حال دریافت…';try{let res=await fetch(API,{cache:'no-store'});if(!res.ok)throw Error('HTTP '+res.status);let json=await res.json(),rows=json.data||[];let usd=rows.find(x=>x.symbol==='USD_IRR_FREE'),gold=rows.find(x=>x.symbol==='GOLD_18K_IRR');if(!usd||!gold)throw Error('نماد قیمت پیدا نشد');market={usd,gold};$('usd').textContent=fmt(usd.price);$('gold').textContent=fmt(gold.price);$('usdtime').textContent='زمان داده: '+(usd.timestamp_tehran||usd.timestamp_jalali||'نامشخص')+(usd.stale?' · داده کهنه':'');$('goldtime').textContent='زمان داده: '+(gold.timestamp_tehran||gold.timestamp_jalali||'نامشخص')+(gold.stale?' · داده کهنه':'');let now=new Date().toLocaleString('fa-IR');$('updated').textContent=now;$('sourceState').textContent=(usd.stale||gold.stale)?'هشدار: حداقل یک نرخ کهنه است':'اتصال موفق · منبع عمومی';$('status').textContent=(usd.stale||gold.stale)?'داده دریافت شد؛ احتمالاً کهنه':'اتصال برقرار';savePoint('usd',usd.price,usd.timestamp_tehran);savePoint('gold',gold.price,gold.timestamp_tehran);draw()}catch(e){$('status').textContent='خطا در دریافت؛ قیمت جدید نداریم';$('sourceState').textContent='اتصال ناموفق؛ اعداد قبلی را معتبر فرض نکن';console.error(e)}}
+const starter=[];function getPhones(){try{return JSON.parse(localStorage.getItem('iprice_phones')||'[]')}catch(e){return []}}
+function putPhones(a){localStorage.setItem('iprice_phones',JSON.stringify(a));renderPhones()}
+function renderPhones(){let q=$('search').value.toLowerCase(),a=getPhones().filter(x=>x.name.toLowerCase().includes(q));$('phones').innerHTML='';if(!a.length){$('phones').innerHTML='<tr><td colspan="5" class="empty">مدلی ثبت نشده؛ روی «افزودن مدل» بزن.</td></tr>';return}a.forEach((p)=>{let tr=document.createElement('tr');let total=(Number(p.base)||0)+(Number(p.reg)||0);tr.innerHTML=`<td>${esc(p.name)}</td><td>${p.base?fmt(p.base)+' تومان':'—'}</td><td>${p.reg?fmt(p.reg)+' تومان':'—'}</td><td>${p.base&&p.reg?fmt(total)+' تومان':'—'}</td><td><button>ویرایش</button></td>`;tr.querySelector('button').onclick=()=>editPhone(p.id);$('phones').appendChild(tr)})}
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function editPhone(id){let a=getPhones(),p=a.find(x=>x.id===id)||{id:Date.now(),name:'',base:'',reg:''};let name=prompt('مدل و ظرفیت:',p.name);if(name===null)return;let base=prompt('قیمت بدون رجیستری (تومان):',p.base);if(base===null)return;let reg=prompt('هزینه رجیستری (تومان):',p.reg);if(reg===null)return;p={id:p.id,name,base:base.replace(/[^\d]/g,''),reg:reg.replace(/[^\d]/g,'')};let i=a.findIndex(x=>x.id===id);if(i<0)a.push(p);else a[i]=p;putPhones(a)}
+$('add').onclick=()=>editPhone(Date.now());$('search').oninput=renderPhones;$('refresh').onclick=fetchMarket;$('chartChoice').onchange=draw;window.onresize=draw;
+readHistory();renderPhones();fetchMarket();setInterval(fetchMarket,30*60*1000);setInterval(draw,60000);
+</script>
+</body></html>
